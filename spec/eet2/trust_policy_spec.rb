@@ -47,18 +47,18 @@ RSpec.describe Eet2::TrustPolicy do
     expect { policy.validate_leaf_profile!(ec_certificate) }.to raise_error(Eet2::CertificateVerificationError, /RSA/)
   end
 
-  it "loads the pinned SSSVD/NCA production response chain and profile" do
+  it "loads the pinned I.CA production response chain and profile" do
     production = described_class.production
 
     expect(production.environment).to eq(:production)
-    expect(production.revision).to eq("production-2026-06-02-nca-rsa-2023")
-    expect(production.anchor_sha256).to eq([described_class::PRODUCTION_ROOT_SHA256])
-    expect(production.intermediate_sha256).to eq([described_class::PRODUCTION_INTERMEDIATE_SHA256])
+    expect(production.revision).to eq("production-2026-11-11-ica-rsa-2022")
+    expect(production.anchor_sha256).to eq([described_class::ROOT_SHA256])
+    expect(production.intermediate_sha256).to eq([described_class::INTERMEDIATE_SHA256])
     expect(production.validate_leaf_profile!(production_profile_certificate)).to be(true)
     expect(production).to be_frozen
   end
 
-  it "verifies the published NCA production intermediate under the pinned root" do
+  it "verifies the published I.CA production intermediate under the pinned root" do
     production = described_class.production
     root = production.anchors.fetch(0)
     intermediate = production.intermediates.fetch(0)
@@ -71,8 +71,8 @@ RSpec.describe Eet2::TrustPolicy do
     expect(store.verify(intermediate)).to be(true), store.error_string
   end
 
-  it "rejects a production signer outside the documented SSSVD system-certificate profile" do
-    wrong_policy = production_profile_certificate(policy_oid: described_class::PLAYGROUND_POLICY_OID)
+  it "rejects a production signer outside the documented I.CA system-certificate profile" do
+    wrong_policy = production_profile_certificate(policy_oid: "1.2.203.19122063.10.1.72.1.0")
     wrong_organization = production_profile_certificate(organization: "Other")
 
     expect { described_class.production.validate_leaf_profile!(wrong_policy) }.to raise_error(
@@ -82,6 +82,16 @@ RSpec.describe Eet2::TrustPolicy do
     expect { described_class.production.validate_leaf_profile!(wrong_organization) }.to raise_error(
       Eet2::CertificateVerificationError,
       /subject/
+    )
+  end
+
+  it "rejects the Playground signer in production although both environments share the I.CA chain" do
+    verifier = Eet2::CertificateVerifier.new(trust_policy: described_class.production)
+
+    # A subject error, not a chain error: the real I.CA-issued leaf passes the production chain.
+    expect { verifier.verify!(certificate: live_certificate, at: Time.utc(2026, 7, 21, 12)) }.to raise_error(
+      Eet2::CertificateVerificationError,
+      /subject does not match the production EET profile/
     )
   end
 
@@ -122,7 +132,7 @@ RSpec.describe Eet2::TrustPolicy do
     certificate.version = 2
     certificate.serial = 42
     certificate.subject = OpenSSL::X509::Name.parse(
-      "/C=CZ/O=#{organization}/CN=EET production response/organizationIdentifier=NTRCZ-72080043"
+      "/C=CZ/O=#{organization}/CN=Spolecne technicke zarizeni spravce dane EET/organizationIdentifier=NTRCZ-72080043"
     )
     certificate.issuer = certificate.subject
     certificate.public_key = key.public_key

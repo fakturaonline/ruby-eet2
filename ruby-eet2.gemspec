@@ -26,8 +26,6 @@ Gem::Specification.new do |spec|
     SECURITY.md
     data/source-manifest.yml
     data/official/eet-v4_1/EETXMLSchema.xsd
-    data/official/response-trust/production/nca-root-rsa-10-2023.der
-    data/official/response-trust/production/nca-subca2-rsa-12-2023.der
     data/official/response-trust/playground/ica-public-rsa-06-2022.pem
     data/official/response-trust/playground/ica-root-rsa-05-2022.pem
     docs/api.md

@@ -11,7 +11,6 @@ MANIFEST_PATH = ROOT.join("data/source-manifest.yml")
 SOURCE_PATTERNS = [
   "data/official/eet-v4_1/*.{xsd,wsdl}",
   "data/official/response-trust/playground/*.{cer,crt,pem}",
-  "data/official/response-trust/production/*.{cer,crt,der,pem}",
   "data/official/trust/playground/*.{cer,crt,pem}",
   "spec/fixtures/official/eet-v4_1/*.xml"
 ].freeze

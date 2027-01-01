@@ -79,7 +79,7 @@ client = Eet2::Client.playground(
 ```
 
 `Eet2::Client.production` wires the exact documented production endpoint and a
-separate, versioned SSSVD/NCA response trust policy:
+separate, versioned I.CA response trust policy:
 
 ```ruby
 client = Eet2::Client.production(
