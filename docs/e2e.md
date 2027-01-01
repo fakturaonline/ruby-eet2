@@ -91,7 +91,7 @@ raw response token, or private key.
 ## Production gate
 
 The production constructor, endpoint allowlist, response environment rules, and
-versioned SSSVD/NCA trust policy are covered by hermetic tests. They are not a
+versioned I.CA trust policy are covered by hermetic tests. They are not a
 substitute for a live production E2E run. As of 2026-07-21 the documented host
 `trzbyeet.gov.cz` has no DNS record, and production cash-register certificates are
 scheduled to become available through DIS+ on 2026-11-01.
@@ -100,5 +100,5 @@ Before claiming production readiness, run a controlled verification-mode request
 with a real production credential, confirm TLS and the observed response leaf chain,
 exercise both a production error and a cryptographically verified receipt, and
 record only sanitized evidence. The response must omit `test`, its POK must not end
-in `-ff`, and its embedded signer must validate under the pinned SSSVD/NCA policy.
+in `-ff`, and its embedded signer must validate under the pinned I.CA policy.
 A passing Playground suite must never be described as production readiness.

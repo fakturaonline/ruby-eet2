@@ -8,21 +8,19 @@ module Eet2
   class TrustPolicy
     PLAYGROUND_ROOT_PATH = File.expand_path("../../data/official/response-trust/playground/ica-root-rsa-05-2022.pem", __dir__)
     PLAYGROUND_INTERMEDIATE_PATH = File.expand_path("../../data/official/response-trust/playground/ica-public-rsa-06-2022.pem", __dir__)
-    PRODUCTION_ROOT_PATH = File.expand_path("../../data/official/response-trust/production/nca-root-rsa-10-2023.der", __dir__)
-    PRODUCTION_INTERMEDIATE_PATH = File.expand_path("../../data/official/response-trust/production/nca-subca2-rsa-12-2023.der", __dir__)
     ROOT_PATH = PLAYGROUND_ROOT_PATH
     INTERMEDIATE_PATH = PLAYGROUND_INTERMEDIATE_PATH
     ROOT_SHA256 = "d279c01a12e8dd9a6230e459faa447ceb336998477338c2ee4135c96737418eb"
     INTERMEDIATE_SHA256 = "df5baf6d7e1a7d14e9911c5b8c676ec6ebcad9354a74f4ac7314e133e07a94de"
-    PRODUCTION_ROOT_SHA256 = "d2d98e1b7af2d0e33276a33120d30863a66858d881eafd7400d09a4942630cb7"
-    PRODUCTION_INTERMEDIATE_SHA256 = "ae36c864fc904b29cbc4b38a096364ae311ff1db544c5c064c12ec4bf9c5a8b3"
     PLAYGROUND_POLICY_OID = "1.3.6.1.4.1.23624.10.1.71.1.1"
-    PRODUCTION_POLICY_OID = "1.2.203.19122063.10.1.72.1.0"
+    PRODUCTION_POLICY_OID = "1.3.6.1.4.1.23624.10.1.71.1.1"
     SIGNER_ORGANIZATION = "Generální finanční ředitelství"
     SIGNER_ORGANIZATION_IDENTIFIER = "NTRCZ-72080043"
     PLAYGROUND_ORGANIZATION = SIGNER_ORGANIZATION
     PLAYGROUND_ORGANIZATION_IDENTIFIER = SIGNER_ORGANIZATION_IDENTIFIER
     PLAYGROUND_COMMON_NAME_PATTERN = /\A(?=.*playground)(?=.*EET).+\z/i
+    # Both environments share the I.CA chain and policy OID, so only the subject tells them apart.
+    PRODUCTION_COMMON_NAME_PATTERN = /\A(?!.*playground).+\z/i
 
     attr_reader :anchors, :environment, :intermediates, :revision
 
@@ -40,10 +38,11 @@ module Eet2
     def self.production
       new(
         environment: :production,
-        revision: "production-2026-06-02-nca-rsa-2023",
-        anchors: [load_certificate(PRODUCTION_ROOT_PATH, PRODUCTION_ROOT_SHA256)],
-        intermediates: [load_certificate(PRODUCTION_INTERMEDIATE_PATH, PRODUCTION_INTERMEDIATE_SHA256)],
-        policy_oid: PRODUCTION_POLICY_OID
+        revision: "production-2026-11-11-ica-rsa-2022",
+        anchors: [load_certificate(ROOT_PATH, ROOT_SHA256)],
+        intermediates: [load_certificate(INTERMEDIATE_PATH, INTERMEDIATE_SHA256)],
+        policy_oid: PRODUCTION_POLICY_OID,
+        common_name_pattern: PRODUCTION_COMMON_NAME_PATTERN
       )
     end
 

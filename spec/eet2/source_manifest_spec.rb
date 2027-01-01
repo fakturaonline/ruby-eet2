@@ -7,6 +7,6 @@ RSpec.describe "official source manifest" do
     stdout, stderr, status = Open3.capture3(Gem.ruby, PROJECT_ROOT.join("script/verify_source_manifest").to_s)
 
     expect(status).to be_success, stderr
-    expect(stdout).to include("Verified 11 official artifacts")
+    expect(stdout).to include("Verified 9 official artifacts")
   end
 end

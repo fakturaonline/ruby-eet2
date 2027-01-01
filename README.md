@@ -111,7 +111,7 @@ client = Eet2::Client.production(
 )
 ```
 
-The production constructor, request format, endpoint allowlist, and SSSVD/NCA
+The production constructor, request format, endpoint allowlist, and I.CA
 response trust chain are implemented. A real production E2E run remains a release
 gate; Playground success is not evidence of production readiness.
 

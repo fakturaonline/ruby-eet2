@@ -29,8 +29,8 @@ The implementation deliberately does not conflate:
 - request credential trust: the cash-register certificate and its private signer;
 - HTTPS trust: the operating system store used by `Net::HTTP` for the endpoint;
 - response-message trust: environment-specific vendored and versioned anchors plus
-  the corresponding EET signer profile used to verify XMLDSig (I.CA for the
-  observed Playground service, SSSVD/NCA for the documented production service).
+  the corresponding EET signer profile used to verify XMLDSig (I.CA for both
+  Playground and production).
 
 A valid TLS connection does not authenticate a POK. A valid XML signature from an
 arbitrary certificate does not authenticate EET. A request credential CA file is
@@ -40,10 +40,11 @@ Playground response trust pins the public root and intermediate fingerprints whi
 allowing normal leaf renewal under a strict policy/subject/key-usage profile. Trust
 is evaluated at an independently observed local receive time; signed `dat_prij` is
 receipt metadata, not a trusted timestamp that can revive an expired key. Production
-response trust separately pins the official NCA Root CA/RSA 10/2023 and NCA
-SubCA2/RSA 12/2023 fingerprints and requires the published RSA technological
-certificate policy plus the GFŘ signer identity. The two environments cannot share
-response trust material.
+response trust pins the same I.CA Root CA/RSA 05/2022 and I.CA Public CA/RSA
+06/2022 fingerprints, policy OID, and GFŘ signer identity, as published in the
+production operational information v1.2 (2026-11-11, chapter 3.3). Because the
+chain is shared, the environments are told apart by the signer common name
+(production rejects a Playground signer) and by the response markers below.
 
 ## XML verification
 

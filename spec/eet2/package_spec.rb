@@ -11,7 +11,7 @@ RSpec.describe "gem package" do
 
     expect(status).to be_success, stderr
     expect(stdout).to include("Verified package allowlist")
-    expect(stdout).to include("5 official runtime artifacts")
+    expect(stdout).to include("3 official runtime artifacts")
   end
 
   it "declares every directly required extracted/default gem with reviewed bounds" do
